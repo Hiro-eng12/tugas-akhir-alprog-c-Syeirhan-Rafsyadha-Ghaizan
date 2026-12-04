@@ -22,6 +22,7 @@ typedef struct {
 /* Prototipe fungsi */
 void bersihkan_buffer_input(void);
 void muat_data_contoh(TugasBelajar data[], int *jumlah);
+static float hitung_skor_satu_tugas(const TugasBelajar *t);
 void hitung_prioritas_semua(TugasBelajar data[], int jumlah);
 void tentukan_status(const TugasBelajar *t, char *status_out, size_t ukuran_out);
 int baca_int_rentang(const char *label, int min_val, int max_val);
@@ -33,7 +34,7 @@ void rekap_beban_belajar(const TugasBelajar data[], int jumlah);
 void urutkan_berdasarkan_skor(TugasBelajar data[], int jumlah);
 void urutkan_berdasarkan_id(TugasBelajar data[], int jumlah);
 void cari_berdasarkan_kode_mk(const TugasBelajar data[], int jumlah);
-void cari_berdasarkan_id_binary(TugasBelajar data[], int jumlah);
+void cari_berdasarkan_id_binary(const TugasBelajar data[], int jumlah);
 void tampilkan_menu(void);
 
 int main(void) {
@@ -73,7 +74,7 @@ int main(void) {
                 hitung_prioritas_semua(daftar_tugas, jumlah_tugas);
                 break;
             case 0:
-                printf("\nProgram selesai. Semangat mengatur jadwal belajarmu!\n");
+                printf("\nProgram selesai. Semangat mengatur beban belajar mandirimu!\n");
                 break;
             default:
                 printf("\nPilihan tidak valid.\n");
@@ -119,8 +120,16 @@ void baca_teks(const char *label, char *out, size_t ukuran) {
         }
         out[strcspn(out, "\n")] = '\0';
 
-        if (strlen(out) == 0) {
-            printf("Input tidak boleh kosong. Coba lagi.\n");
+        int ada_non_spasi = 0;
+        for (size_t i = 0; out[i] != '\0'; i++) {
+            if (!isspace((unsigned char)out[i])) {
+                ada_non_spasi = 1;
+                break;
+            }
+        }
+
+        if (strlen(out) == 0 || !ada_non_spasi) {
+            printf("Input tidak boleh kosong atau hanya spasi. Coba lagi.\n");
         } else {
             return;
         }
@@ -145,6 +154,12 @@ void muat_data_contoh(TugasBelajar data[], int *jumlah) {
            *jumlah, *jumlah, MAX_TUGAS);
 }
 
+/*
+ * Formula Skor Prioritas Beban Belajar Mandiri:
+ * Skor = Faktor Deadline + (SKS * 10) + (Sisa Jam * 2)
+ * - Faktor Deadline: 50.0 jika sisa_hari <= 0, selain itu 100.0 / sisa_hari
+ * - Sisa Jam: max(0, estimasi_jam - jam_selesai)
+ */
 static float hitung_skor_satu_tugas(const TugasBelajar *t) {
     int sisa_jam = t->estimasi_jam - t->jam_selesai;
     float faktor_deadline;
@@ -204,7 +219,7 @@ void tambah_tugas(TugasBelajar data[], int *jumlah) {
     }
 
     TugasBelajar baru;
-    printf("\n--- Tambah Data Tugas & Beban Belajar ---\n");
+    printf("\n--- Tambah Data Tugas & Beban Belajar Mandiri ---\n");
 
     while (1) {
         baru.id = baca_int_rentang("ID Tugas (1 - 9999): ", 1, 9999);
@@ -220,11 +235,11 @@ void tambah_tugas(TugasBelajar data[], int *jumlah) {
         baru.kode_mk[i] = (char)toupper((unsigned char)baru.kode_mk[i]);
     }
 
-    baca_teks("Judul Tugas / Sesi Belajar: ", baru.judul, sizeof(baru.judul));
+    baca_teks("Judul Tugas / Sesi Belajar Mandiri: ", baru.judul, sizeof(baru.judul));
     baru.sks = baca_int_rentang("Bobot SKS (1 - 6): ", 1, 6);
     baru.sisa_hari = baca_int_rentang("Sisa Hari Menuju Deadline (0 - 60): ", 0, 60);
-    baru.estimasi_jam = baca_int_rentang("Estimasi Jam Belajar (1 - 100): ", 1, 100);
-    baru.jam_selesai = baca_int_rentang("Jam Belajar Sudah Selesai (0 - 100): ", 0, baru.estimasi_jam);
+    baru.estimasi_jam = baca_int_rentang("Estimasi Jam Belajar Mandiri (1 - 100): ", 1, 100);
+    baru.jam_selesai = baca_int_rentang("Jam Belajar Sudah Selesai (0 - estimasi): ", 0, baru.estimasi_jam);
     baru.skor_prioritas = hitung_skor_satu_tugas(&baru);
 
     data[*jumlah] = baru;
@@ -243,10 +258,10 @@ void tampilkan_tugas(const TugasBelajar data[], int jumlah) {
     char status[24];
     int sisa_jam;
 
-    printf("\n=== DAFTAR TUGAS & SKORING PRIORITAS (%d/%d) ===\n", jumlah, MAX_TUGAS);
-    printf("%-4s | %-7s | %-32s | %-3s | %-4s | %-8s | %-6s | %-16s\n",
-           "ID", "MK", "JUDUL TUGAS", "SKS", "HARI", "SISA JAM", "SKOR", "STATUS");
-    printf("-----------------------------------------------------------------------------------------------------\n");
+    printf("\n=== DAFTAR BEBAN BELAJAR MANDIRI & SKOR PRIORITAS (%d/%d) ===\n", jumlah, MAX_TUGAS);
+    printf("%-4s | %-7s | %-32s | %-3s | %-4s | %-11s | %-6s | %-16s\n",
+           "ID", "MK", "JUDUL TUGAS", "SKS", "HARI", "SISA/EST JAM", "SKOR", "STATUS");
+    printf("--------------------------------------------------------------------------------------------------------\n");
 
     for (int i = 0; i < jumlah; i++) {
         sisa_jam = data[i].estimasi_jam - data[i].jam_selesai;
@@ -255,7 +270,7 @@ void tampilkan_tugas(const TugasBelajar data[], int jumlah) {
         }
         tentukan_status(&data[i], status, sizeof(status));
 
-        printf("%-4d | %-7s | %-32.32s | %-3d | %-4d | %3d/%-4d | %6.2f | %-16s\n",
+        printf("%-4d | %-7s | %-32.32s | %-3d | %-4d | %3d/%-4d jam | %6.2f | %-16s\n",
                data[i].id,
                data[i].kode_mk,
                data[i].judul,
@@ -277,6 +292,7 @@ void rekap_beban_belajar(const TugasBelajar data[], int jumlah) {
     int total_estimasi = 0;
     int total_selesai = 0;
     int total_sisa_jam = 0;
+    int total_sisa_hari = 0;
     int jumlah_kritis = 0;
     int jumlah_selesai = 0;
     float total_skor = 0.0f;
@@ -290,6 +306,7 @@ void rekap_beban_belajar(const TugasBelajar data[], int jumlah) {
         total_estimasi += data[i].estimasi_jam;
         total_selesai += data[i].jam_selesai;
         total_sisa_jam += sisa;
+        total_sisa_hari += data[i].sisa_hari;
         total_skor += data[i].skor_prioritas;
 
         tentukan_status(&data[i], status, sizeof(status));
@@ -300,14 +317,24 @@ void rekap_beban_belajar(const TugasBelajar data[], int jumlah) {
         }
     }
 
-    printf("\n=== REKAPITULASI BEBAN BELAJAR MANDIRI ===\n");
-    printf("Total Tugas Tercatat       : %d\n", jumlah);
-    printf("Tugas Selesai               : %d\n", jumlah_selesai);
-    printf("Tugas Berstatus KRITIS      : %d\n", jumlah_kritis);
-    printf("Total Estimasi Jam Belajar  : %d jam\n", total_estimasi);
-    printf("Total Jam Sudah Dikerjakan  : %d jam\n", total_selesai);
-    printf("Total Sisa Jam Dibutuhkan   : %d jam\n", total_sisa_jam);
-    printf("Rata-rata Skor Prioritas    : %.2f\n", total_skor / (float)jumlah);
+    float persen_selesai = (total_estimasi > 0)
+        ? ((float)total_selesai / (float)total_estimasi) * 100.0f
+        : 0.0f;
+    float rata_hari = (float)total_sisa_hari / (float)jumlah;
+    float estimasi_jam_per_hari = (rata_hari > 0.0f)
+        ? ((float)total_sisa_jam / rata_hari)
+        : (float)total_sisa_jam;
+
+    printf("\n=== REKAPITULASI KAPASITAS & BEBAN BELAJAR MANDIRI ===\n");
+    printf("Total Tugas Tercatat          : %d / %d slot\n", jumlah, MAX_TUGAS);
+    printf("Tugas Selesai                 : %d\n", jumlah_selesai);
+    printf("Tugas Berstatus KRITIS        : %d\n", jumlah_kritis);
+    printf("Total Estimasi Jam Belajar    : %d jam\n", total_estimasi);
+    printf("Total Jam Sudah Selesai       : %d jam (%.1f%%)\n", total_selesai, persen_selesai);
+    printf("Total Sisa Beban Jam Belajar  : %d jam\n", total_sisa_jam);
+    printf("Rata-rata Sisa Hari           : %.1f hari\n", rata_hari);
+    printf("Kebutuhan Belajar per Hari    : %.2f jam/hari\n", estimasi_jam_per_hari);
+    printf("Rata-rata Skor Prioritas      : %.2f\n", total_skor / (float)jumlah);
 }
 
 /* Insertion Sort: mengurutkan dari skor prioritas tertinggi ke terendah */
@@ -364,10 +391,13 @@ void cari_berdasarkan_kode_mk(const TugasBelajar data[], int jumlah) {
     printf("\n--- Hasil Pencarian Kode MK '%s' (Linear Search) ---\n", target);
     for (int i = 0; i < jumlah; i++) {
         if (strcmp(data[i].kode_mk, target) == 0) {
+            int sisa_jam = data[i].estimasi_jam - data[i].jam_selesai;
+            if (sisa_jam < 0) sisa_jam = 0;
             tentukan_status(&data[i], status, sizeof(status));
-            printf("ID: %d | Judul: %s | SKS: %d | Sisa Hari: %d | Skor: %.2f | Status: %s\n",
+            printf("ID: %d | Judul: %s | SKS: %d | Sisa Hari: %d | Sisa Jam: %d/%d | Skor: %.2f | Status: %s\n",
                    data[i].id, data[i].judul, data[i].sks,
-                   data[i].sisa_hari, data[i].skor_prioritas, status);
+                   data[i].sisa_hari, sisa_jam, data[i].estimasi_jam,
+                   data[i].skor_prioritas, status);
             ditemukan++;
         }
     }
@@ -379,14 +409,18 @@ void cari_berdasarkan_kode_mk(const TugasBelajar data[], int jumlah) {
     }
 }
 
-/* Binary Search berdasarkan ID (array diurutkan berdasarkan ID terlebih dahulu) */
-void cari_berdasarkan_id_binary(TugasBelajar data[], int jumlah) {
+/* Binary Search berdasarkan ID pada salinan array terurut ID */
+void cari_berdasarkan_id_binary(const TugasBelajar data[], int jumlah) {
     if (jumlah == 0) {
         printf("\n[Info] Data kosong. Tidak ada tugas untuk dicari.\n");
         return;
     }
 
-    urutkan_berdasarkan_id(data, jumlah);
+    TugasBelajar salinan[MAX_TUGAS];
+    for (int i = 0; i < jumlah; i++) {
+        salinan[i] = data[i];
+    }
+    urutkan_berdasarkan_id(salinan, jumlah);
 
     int target_id = baca_int_rentang("\nMasukkan ID Tugas yang dicari (1 - 9999): ", 1, 9999);
     int kiri = 0;
@@ -396,27 +430,31 @@ void cari_berdasarkan_id_binary(TugasBelajar data[], int jumlah) {
     while (kiri <= kanan) {
         int tengah = kiri + (kanan - kiri) / 2;
 
-        if (data[tengah].id == target_id) {
+        if (salinan[tengah].id == target_id) {
             indeks_ditemukan = tengah;
             break;
-        } else if (data[tengah].id < target_id) {
+        } else if (salinan[tengah].id < target_id) {
             kiri = tengah + 1;
         } else {
             kanan = tengah - 1;
         }
     }
 
-    printf("\n--- Hasil Pencarian ID %d (Binary Search, data terurut ID) ---\n", target_id);
+    printf("\n--- Hasil Pencarian ID %d (Binary Search) ---\n", target_id);
     if (indeks_ditemukan != -1) {
         char status[24];
-        tentukan_status(&data[indeks_ditemukan], status, sizeof(status));
-        printf("ID: %d | MK: %s | Judul: %s | SKS: %d | Sisa Hari: %d | Skor: %.2f | Status: %s\n",
-               data[indeks_ditemukan].id,
-               data[indeks_ditemukan].kode_mk,
-               data[indeks_ditemukan].judul,
-               data[indeks_ditemukan].sks,
-               data[indeks_ditemukan].sisa_hari,
-               data[indeks_ditemukan].skor_prioritas,
+        int sisa_jam = salinan[indeks_ditemukan].estimasi_jam - salinan[indeks_ditemukan].jam_selesai;
+        if (sisa_jam < 0) sisa_jam = 0;
+        tentukan_status(&salinan[indeks_ditemukan], status, sizeof(status));
+        printf("ID: %d | MK: %s | Judul: %s | SKS: %d | Sisa Hari: %d | Sisa Jam: %d/%d | Skor: %.2f | Status: %s\n",
+               salinan[indeks_ditemukan].id,
+               salinan[indeks_ditemukan].kode_mk,
+               salinan[indeks_ditemukan].judul,
+               salinan[indeks_ditemukan].sks,
+               salinan[indeks_ditemukan].sisa_hari,
+               sisa_jam,
+               salinan[indeks_ditemukan].estimasi_jam,
+               salinan[indeks_ditemukan].skor_prioritas,
                status);
     } else {
         printf("Tugas dengan ID %d tidak ditemukan.\n", target_id);
@@ -424,12 +462,12 @@ void cari_berdasarkan_id_binary(TugasBelajar data[], int jumlah) {
 }
 
 void tampilkan_menu(void) {
-    printf("\n=========================================================\n");
-    printf("  SISTEM MANAJEMEN JADWAL & BEBAN BELAJAR MANDIRI\n");
-    printf("=========================================================\n");
-    printf("1. Tambah data tugas / beban belajar\n");
-    printf("2. Tampilkan semua tugas & skor prioritas\n");
-    printf("3. Rekapitulasi total beban belajar\n");
+    printf("\n===================================================================\n");
+    printf("  MANAJEMEN BEBAN BELAJAR MANDIRI & SKORING PRIORITAS DEADLINE\n");
+    printf("===================================================================\n");
+    printf("1. Tambah tugas & beban belajar mandiri\n");
+    printf("2. Tampilkan daftar beban belajar & skor prioritas\n");
+    printf("3. Rekapitulasi kapasitas jam belajar mandiri\n");
     printf("4. Urutkan berdasarkan skor prioritas (Insertion Sort)\n");
     printf("5. Cari tugas berdasarkan Kode MK (Linear Search)\n");
     printf("6. Cari tugas berdasarkan ID (Binary Search)\n");
