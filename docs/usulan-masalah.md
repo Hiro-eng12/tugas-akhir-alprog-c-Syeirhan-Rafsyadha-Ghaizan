@@ -1,8 +1,8 @@
 # Usulan Masalah: Manajemen Beban Belajar Mandiri & Skoring Prioritas Deadline
 
 ## 1. Konteks dan Calon Pengguna
-- **Konteks:** aktivitas perkuliahan dan belajar mandiri mahasiswa menjelang kuis, praktikum, dan tenggat tugas mata kuliah.
-- **Calon pengguna:** mahasiswa yang menangani beberapa mata kuliah dengan bobot SKS, sisa hari menuju *deadline*, serta durasi pengerjaan yang berbeda-beda.
+- Konteks: aktivitas perkuliahan dan belajar mandiri mahasiswa menjelang kuis, praktikum, dan tenggat tugas mata kuliah.
+- Calon pengguna: mahasiswa yang menangani beberapa mata kuliah dengan bobot SKS, sisa hari menuju *deadline*, serta durasi pengerjaan yang berbeda-beda.
 
 ## 2. Masalah dan Cara Saat Ini
 - Mahasiswa sering hanya melihat judul tugas atau tanggal *deadline* tanpa memperkirakan berapa jam waktu belajar mandiri yang sebenarnya dibutuhkan, sehingga baru sadar kewalahan saat waktu menipis.
