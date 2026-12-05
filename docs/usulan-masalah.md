@@ -13,8 +13,8 @@
 - Berdasarkan pengamatan dan obrolan singkat dengan sesama mahasiswa (tanpa mencantumkan identitas pribadi), kendala utama bukan sekadar lupa nama tugas, melainkan salah memperkirakan durasi jam belajar yang dibutuhkan hingga akhirnya menumpuk di H-1 atau H-2 *deadline*. Banyak yang baru mulai mencicil setelah merasa panik karena tidak punya gambaran sisa jam belajar dibanding sisa hari yang tersedia.
 
 ## 4. Solusi dan Manfaat
-- Membangun program berbasis terminal C untuk mencatat beban belajar mandiri per tugas (`estimasi_jam` dan `jam_selesai`), menghitung `sisa_jam`, serta menyajikan **rekapitulasi kapasitas jam belajar** (total jam, persentase jam selesai, total sisa jam, rata-rata sisa hari, dan kebutuhan jam per hari).
-- Menghitung **skor prioritas** berbasis kedekatan *deadline*, bobot SKS, dan sisa jam belajar, lalu mengklasifikasikan status (`KRITIS`, `PRIORITAS TINGGI`, `SEDANG`, `AMAN`, `SELESAI`).
+- Membangun program berbasis terminal C untuk mencatat beban belajar mandiri per tugas (`estimasi_jam` dan `jam_selesai`), menghitung `sisa_jam`, serta menyajikan rekapitulasi kapasitas jam belajar (total jam, persentase jam selesai, total sisa jam, rata-rata sisa hari, dan kebutuhan jam per hari).
+- Menghitung skor prioritas berbasis kedekatan *deadline*, bobot SKS, dan sisa jam belajar, lalu mengklasifikasikan status (`KRITIS`, `PRIORITAS TINGGI`, `SEDANG`, `AMAN`, `SELESAI`).
 - Membantu mahasiswa menyusun urutan pengerjaan melalui pengurutan dan mencari tugas spesifik dengan cepat.
 
 ## 5. Batasan
@@ -22,6 +22,6 @@
 - Data disimpan dalam memori selama sesi program berjalan (`array of struct` dengan kapasitas maksimal `20` data) dan tidak mengatur alarm notifikasi otomatis.
 
 ## 6. Rencana Data, Sorting, dan Searching
-- **Rencana data:** menggunakan `array of struct` (`TugasBelajar`) dengan kapasitas maksimal `20` data dan menyediakan `5` data contoh simulasi/anonim untuk demonstrasi serta pengujian.
-- **Rencana sorting:** mengurutkan data berdasarkan **skor prioritas** (dari tertinggi ke terendah) menggunakan **Insertion Sort** buatan sendiri, serta mengurutkan berdasarkan **ID** untuk mendukung pencarian biner.
-- **Rencana searching:** menggunakan **Linear Search** untuk mencari tugas berdasarkan **Kode Mata Kuliah** (bisa menghasilkan lebih dari satu data) dan **Binary Search** untuk mencari tugas berdasarkan **ID** pada data yang sudah terurut ID.
+- Rencana data: menggunakan `array of struct` (`TugasBelajar`) dengan kapasitas maksimal `20` data dan menyediakan `5` data contoh simulasi/anonim untuk demonstrasi serta pengujian.
+- Rencana sorting: mengurutkan data berdasarkan skor prioritas (dari tertinggi ke terendah) menggunakan Insertion Sort buatan sendiri, serta mengurutkan berdasarkan ID untuk mendukung pencarian biner.
+- Rencana searching: menggunakan Linear Search untuk mencari tugas berdasarkan Kode Mata Kuliah (bisa menghasilkan lebih dari satu data) dan Binary Search untuk mencari tugas berdasarkan ID pada data yang sudah terurut ID.
