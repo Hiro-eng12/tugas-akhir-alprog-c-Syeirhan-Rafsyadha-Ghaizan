@@ -2,7 +2,7 @@
 
 **Nama:** Syeirhan Rafsyadha Ghaizan  
 **NIM:** 2606905  
-**Kelas:** [Isi Kelas]
+**Kelas:** Mekatronika dan Kecerdasan Buatan 1B
 
 ## 1. Ringkasan Masalah, Calon Pengguna, Solusi, dan Batasan
 
@@ -60,3 +60,20 @@
 ### B. Perintah Kompilasi
 ```powershell
   gcc src/main.c -o tugas_belajar.exe -Wall -Wextra
+
+## Tautan Dokumen Repositori & Video Presentasi
+- **Usulan Masalah:** [Isi tautan file `docs/usulan-masalah.md` di repo]
+- **Rancangan:** [Isi tautan file `docs/rancangan.md` di repo]
+- **Laporan:** [Isi tautan file `docs/laporan.md` di repo]
+- **Pengujian:** [Isi tautan file `docs/pengujian.md` di repo]
+- **Catatan Proses:** [Isi tautan file `docs/catatan-proses.md` di repo]
+- **Pernyataan Penggunaan AI:** [Isi tautan file `docs/penggunaan-ai.md` di repo]
+- **Link Video Presentasi:** [letakkan link presentasi disini]
+
+## Keterbatasan Program dan Sumber Pustaka / Kode
+- **Keterbatasan Program:**
+  - Aplikasi berjalan di terminal berbasis C tanpa antarmuka grafis (GUI), jaringan/internet, basis data eksternal, maupun fitur penyimpanan permanen ke file eksternal.
+  - Data disimpan dalam memori selama sesi program berjalan (`array of struct` dengan kapasitas maksimal `20` data) dan tidak mengatur alarm notifikasi otomatis.
+- **Sumber Pustaka / Kode yang Digunakan:**
+  - Dokumentasi standar bahasa C (`stdio.h`, `stdlib.h`, `string.h`, `ctype.h`) dan *compiler* GCC MinGW yang digunakan saat pengujian di terminal.
+  - Pedoman resmi tugas akhir individu mata kuliah Algoritma dan Pemrograman C.
