@@ -12,8 +12,8 @@
 - **Masalah / kendala yang dihadapi:** Melakukan *Binary Search* berdasarkan ID secara langsung pada array utama berisiko mengubah urutan daftar yang sebelumnya sudah diurutkan berdasarkan skor prioritas.
 - **Keputusan / langkah selanjutnya:** Menyalin data aktif ke array lokal sementara (`salinan`) di dalam fungsi pencarian ID, mengurutkan `salinan` dengan *Insertion Sort* berdasarkan ID, lalu menjalankan *Binary Search* pada salinan tersebut agar urutan daftar utama tetap terjaga.
 
-## Entri 3 — Tahap Pengujian Terminal & Evaluasi Progres
-- **Tanggal / Tahap:** Sabtu, 5 Desember 2026 — Tahap Pengujian & Dokumentasi
-- **Hal yang dikerjakan:** Mengompilasi program menggunakan `gcc src/main.c -o tugas_belajar.exe -Wall -Wextra`, menjalankan skenario uji pada menu `0 - 7` di terminal PowerShell, mencatat hasilnya ke `docs/pengujian.md`, dan menyusun dokumentasi pendukung di `docs/`.
-- **Masalah / kendala yang dihadapi:** Seluruh alur utama berjalan lancar sesuai input dan output yang diharapkan, tetapi saat akan menambahkan tugas baru (menu `1`), daftar ID yang sudah terpakai (seperti `101 - 105` pada data contoh) belum langsung terlihat di layar sehingga pengguna perlu mengecek daftar terlebih dahulu agar tidak memasukkan ID yang sudah dipakai.
+## Entri 3 — Tahap Pengujian Terminal, Penyesuaian Data MK & Evaluasi Progres
+- **Tanggal / Tahap:** Sabtu, 5 Desember 2026 — Tahap Pengujian & Penyesuaian Dokumentasi
+- **Hal yang dikerjakan:** Mengompilasi program menggunakan `gcc src/main.c -o tugas_belajar.exe -Wall -Wextra`, menguji menu `0 - 7` di terminal PowerShell, mencatat hasilnya ke `docs/pengujian.md`, dan menyelaraskan data contoh dengan mata kuliah asli (`AI200`, `AI201`, `AI202`, `AI204`, `KU100`).
+- **Masalah / kendala yang dihadapi:** Seluruh alur utama berjalan lancar sesuai input dan output yang diharapkan, tetapi saat akan menambahkan tugas baru (menu `1`), daftar ID yang sudah terpakai (`101 - 105` pada data contoh) belum langsung terlihat di layar sehingga pengguna perlu mengecek daftar terlebih dahulu agar tidak memasukkan ID yang sudah dipakai.
 - **Keputusan / langkah selanjutnya:** Mempertahankan hasil pengujian saat ini sebagai acuan validasi fungsi yang ada, mencatat kebutuhan menampilkan daftar ID terpakai saat tambah data sebagai progres pengembangan lanjutan di `src/main.c` bila waktu memungkinkan, serta menyelesaikan `docs/laporan.md` dan `README.md` sebelum batas akhir 9 Desember 2026, pukul 23:59 WIB.
