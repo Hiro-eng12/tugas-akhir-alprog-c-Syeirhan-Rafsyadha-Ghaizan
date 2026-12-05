@@ -1,8 +1,8 @@
 # Usulan Masalah: Manajemen Beban Belajar Mandiri & Skoring Prioritas Deadline
 
 ## 1. Konteks dan Calon Pengguna
-- Konteks: aktivitas perkuliahan dan belajar mandiri mahasiswa menjelang kuis, praktikum, dan tenggat tugas mata kuliah.
-- Calon pengguna: mahasiswa yang menangani beberapa mata kuliah dengan bobot SKS, sisa hari menuju *deadline*, serta durasi pengerjaan yang berbeda-beda.
+- Konteks : aktivitas perkuliahan dan belajar mandiri mahasiswa menjelang kuis, praktikum, dan tenggat tugas mata kuliah.
+- Calon pengguna : mahasiswa yang menangani beberapa mata kuliah dengan bobot SKS, sisa hari menuju *deadline*, serta durasi pengerjaan yang berbeda-beda.
 
 ## 2. Masalah dan Cara Saat Ini
 - Mahasiswa sering hanya melihat judul tugas atau tanggal *deadline* tanpa memperkirakan berapa jam waktu belajar mandiri yang sebenarnya dibutuhkan, sehingga baru sadar kewalahan saat waktu menipis.
@@ -22,6 +22,6 @@
 - Data disimpan dalam memori selama sesi program berjalan (`array of struct` dengan kapasitas maksimal `20` data) dan tidak mengatur alarm notifikasi otomatis.
 
 ## 6. Rencana Data, Sorting, dan Searching
-- Rencana data: menggunakan `array of struct` (`TugasBelajar`) dengan kapasitas maksimal `20` data dan menyediakan `5` data contoh simulasi/anonim untuk demonstrasi serta pengujian.
+- Rencana data : menggunakan `array of struct` (`TugasBelajar`) dengan kapasitas maksimal `20` data dan menyediakan `5` data contoh simulasi/anonim untuk demonstrasi serta pengujian.
 - Rencana sorting: mengurutkan data berdasarkan skor prioritas (dari tertinggi ke terendah) menggunakan Insertion Sort buatan sendiri, serta mengurutkan berdasarkan ID untuk mendukung pencarian biner.
-- Rencana searching: menggunakan Linear Search untuk mencari tugas berdasarkan Kode Mata Kuliah (bisa menghasilkan lebih dari satu data) dan Binary Search untuk mencari tugas berdasarkan ID pada data yang sudah terurut ID.
+- Rencana searching : menggunakan Linear Search untuk mencari tugas berdasarkan Kode Mata Kuliah (bisa menghasilkan lebih dari satu data) dan Binary Search untuk mencari tugas berdasarkan ID pada data yang sudah terurut ID.
