@@ -1,0 +1,19 @@
+# Pengujian Program: Manajemen Beban Belajar Mandiri & Skoring Prioritas Deadline
+
+## 1. Lingkungan Pengujian
+- **Bahasa / Compiler:** C (`gcc` / MinGW di Windows)
+- **Perintah kompilasi:** `gcc src/main.c -o tugas_belajar -Wall -Wextra`
+- **Perintah menjalankan:** `./tugas_belajar` (atau `tugas_belajar.exe` di terminal lokal)
+- **Catatan data:** seluruh skenario menggunakan data simulasi/anonim; untuk menguji kondisi data kosong, pengujian dilakukan pada sesi/kondisi ketika jumlah data `0` (misalnya pada pengujian khusus atau perubahan sementara jumlah data sebelum dimuat ulang).
+
+## 2. Tabel Kasus Uji
+
+| No. | Skenario / input | Hasil diharapkan | Hasil aktual | Status | Catatan |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | **Alur normal tambah data valid:** pilih menu `1`, masukkan ID baru yang belum dipakai (misalnya `106`), kode MK `ALPRO`, judul `Latihan Struct dan Pointer`, SKS `4`, sisa hari `2`, estimasi jam `6`, jam selesai `2`. | Data tersimpan ke array, `sisa_jam` terhitung `4`, `skor_prioritas` terhitung otomatis, dan muncul di daftar tugas (menu `2`) serta rekap beban belajar (menu `3`). | *(Isi hasil aktual setelah dijalankan di terminal)* | *(Berhasil / Belum)* | *(Catat jika ada hal khusus)* |
+| 2 | **Kondisi belum ada data:** jalankan menu tampilan daftar (`2`), rekap (`3`), urutkan (`4`), cari kode MK (`5`), atau cari ID (`6`) saat jumlah data aktif `0`. | Program menampilkan pesan bahwa data masih kosong dan tidak mengalami *crash* atau keluar tak terduga. | *(Isi hasil aktual setelah dijalankan di terminal)* | *(Berhasil / Belum)* | *(Perlu diuji saat jumlah data = 0)* |
+| 3 | **Pencarian dengan data ditemukan (Linear Search & Binary Search):** pada data contoh yang sudah termuat, pilih menu `5` dan cari kode MK yang ada (misalnya `IF2110`), lalu uji menu `6` dengan ID yang ada. | Program menampilkan data tugas yang cocok dengan kode MK / ID beserta skor prioritas dan statusnya. | *(Isi hasil aktual setelah dijalankan di terminal)* | *(Berhasil / Belum)* | *Binary Search dijalankan pada salinan terurut ID* |
+| 4 | **Pencarian dengan data tidak ditemukan:** pilih menu `5` dan masukkan kode MK yang tidak ada (misalnya `ZZ9999`), lalu pilih menu `6` dan masukkan ID yang tidak ada (misalnya `9999`). | Program menginformasikan bahwa data dengan kode MK atau ID tersebut tidak ditemukan. | *(Isi hasil aktual setelah dijalankan di terminal)* | *(Berhasil / Belum)* | |
+| 5 | **Pengurutan dari urutan awal yang belum teratur:** muat/gunakan data dengan urutan awal yang acak/belum terurut skor prioritasnya, lalu jalankan menu `4` (*Insertion Sort* berdasarkan skor prioritas menurun). | Daftar tugas tersusun dari skor prioritas tertinggi ke terendah dan tampil rapi saat dilihat kembali. | *(Isi hasil aktual setelah dijalankan di terminal)* | *(Berhasil / Belum)* | |
+| 6 | **Validasi pilihan menu & input di luar rentang:** masukkan pilihan menu tidak valid (misalnya `9` atau `-1`) pada menu utama, atau masukkan nilai di luar rentang saat input data (misalnya SKS `0` atau `8`, sisa hari `-2`, atau ID yang sudah terdaftar). | Program menolak input yang tidak valid, menampilkan pesan kesalahan/ketentuan rentang, dan meminta input ulang secara aman. | *(Isi hasil aktual setelah dijalankan di terminal)* | *(Berhasil / Belum)* | |
+| 7 | **Rekapitulasi kapasitas beban belajar & reset contoh:** jalankan menu `3` untuk melihat rekap total jam, persentase selesai, sisa jam, rata-rata sisa hari, dan kebutuhan jam/hari, lalu pilih menu `7` untuk memuat ulang 5 data contoh. | Rekap menampilkan perhitungan yang sesuai dengan data aktif, dan menu `7` mengembalikan 5 data contoh awal. | *(Isi hasil aktual setelah dijalankan di terminal)* | *(Berhasil / Belum)* | |
