@@ -28,6 +28,7 @@ void tentukan_status(const TugasBelajar *t, char *status_out, size_t ukuran_out)
 int baca_int_rentang(const char *label, int min_val, int max_val);
 void baca_teks(const char *label, char *out, size_t ukuran);
 int cari_indeks_id(const TugasBelajar data[], int jumlah, int id);
+void tampilkan_daftar_id_terpakai(const TugasBelajar data[], int jumlah);
 void tambah_tugas(TugasBelajar data[], int *jumlah);
 void tampilkan_tugas(const TugasBelajar data[], int jumlah);
 void rekap_beban_belajar(const TugasBelajar data[], int jumlah);
@@ -138,11 +139,11 @@ void baca_teks(const char *label, char *out, size_t ukuran) {
 
 void muat_data_contoh(TugasBelajar data[], int *jumlah) {
     TugasBelajar contoh[MIN_CONTOH] = {
-        {101, "ALPROG", "Implementasi Struct, Sorting, dan Searching", 3, 2, 12, 4, 0.0f},
-        {102, "MATDIS", "Latihan Graf dan Pohon Spanning", 3, 5, 8, 6, 0.0f},
-        {103, "BASDAT", "Perancangan Normalisasi ERD", 4, 1, 10, 2, 0.0f},
-        {104, "JARKOM", "Simulasi Subnetting IPv4", 2, 7, 6, 0, 0.0f},
-        {105, "KALCUL", "Tugas Integral Lipat Dua", 4, 3, 14, 5, 0.0f}
+        {101, "AI200", "Implementasi Struct, Sorting, dan Searching", 4, 2, 12, 4, 0.0f},
+        {102, "AI201", "Analisis Karakteristik Dioda dan Transistor", 4, 5, 8, 6, 0.0f},
+        {103, "AI202", "Analisis Arus Simpul dan Tegangan Mesh", 4, 1, 10, 2, 0.0f},
+        {104, "AI204", "Latihan Persamaan Diferensial dan Matriks", 4, 7, 6, 0, 0.0f},
+        {105, "KU100", "Ringkasan Kajian dan Studi Kasus Modul", 2, 3, 14, 5, 0.0f}
     };
 
     *jumlah = 0;
@@ -155,10 +156,10 @@ void muat_data_contoh(TugasBelajar data[], int *jumlah) {
 }
 
 /*
- * Formula Skor Prioritas Beban Belajar Mandiri:
- * Skor = Faktor Deadline + (SKS * 10) + (Sisa Jam * 2)
- * - Faktor Deadline: 50.0 jika sisa_hari <= 0, selain itu 100.0 / sisa_hari
- * - Sisa Jam: max(0, estimasi_jam - jam_selesai)
+- Formula Skor Prioritas Beban Belajar Mandiri:
+- Skor = Faktor Deadline + (SKS * 10) + (Sisa Jam * 2)
+- - Faktor Deadline: 50.0 jika sisa_hari <= 0, selain itu 100.0 / sisa_hari
+- - Sisa Jam: max(0, estimasi_jam - jam_selesai)
  */
 static float hitung_skor_satu_tugas(const TugasBelajar *t) {
     int sisa_jam = t->estimasi_jam - t->jam_selesai;
@@ -211,6 +212,28 @@ int cari_indeks_id(const TugasBelajar data[], int jumlah, int id) {
     return -1;
 }
 
+void tampilkan_daftar_id_terpakai(const TugasBelajar data[], int jumlah) {
+    if (jumlah == 0) {
+        printf("ID terpakai saat ini          : (belum ada)\n");
+        return;
+    }
+
+    TugasBelajar salinan[MAX_TUGAS];
+    for (int i = 0; i < jumlah; i++) {
+        salinan[i] = data[i];
+    }
+    urutkan_berdasarkan_id(salinan, jumlah);
+
+    printf("ID terpakai saat ini          : ");
+    for (int i = 0; i < jumlah; i++) {
+        printf("%d", salinan[i].id);
+        if (i < jumlah - 1) {
+            printf(", ");
+        }
+    }
+    printf("\n");
+}
+
 void tambah_tugas(TugasBelajar data[], int *jumlah) {
     if (*jumlah >= MAX_TUGAS) {
         printf("\n[Peringatan] Kapasitas penuh (%d/%d data). Tidak bisa menambah tugas baru.\n",
@@ -220,6 +243,7 @@ void tambah_tugas(TugasBelajar data[], int *jumlah) {
 
     TugasBelajar baru;
     printf("\n--- Tambah Data Tugas & Beban Belajar Mandiri ---\n");
+    tampilkan_daftar_id_terpakai(data, *jumlah);
 
     while (1) {
         baru.id = baca_int_rentang("ID Tugas (1 - 9999): ", 1, 9999);
