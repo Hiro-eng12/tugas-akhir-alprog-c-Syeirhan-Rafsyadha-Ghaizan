@@ -1,3 +1,4 @@
+```markdown
 # Manajemen Beban Belajar Mandiri & Skoring Prioritas Deadline
 
 **Nama:** Syeirhan Rafsyadha Ghaizan  
@@ -9,7 +10,7 @@
 - **Ringkasan Masalah:** Mahasiswa sering menghadapi berbagai tugas kuliah dan sesi belajar mandiri dengan tenggat waktu, bobot SKS, serta estimasi jam pengerjaan yang berbeda-beda sehingga menyulitkan penentuan prioritas harian dan perkiraan kebutuhan waktu belajar.
 - **Calon Pengguna:** Mahasiswa yang mengatur jadwal tugas kuliah dan beban belajar mandiri pada semester berjalan.
 - **Solusi:** Aplikasi terminal berbasis bahasa C (`src/main.c`) yang menghitung skor prioritas secara otomatis, menentukan status urgensi tugas, menyajikan rekapitulasi kapasitas jam belajar, serta mendukung pengurutan (*Insertion Sort*) dan pencarian (*Linear Search* dan *Binary Search*).
-- **Batasan:** Kapasitas penyimpanan maksimum 20 entri (`MAX_TUGAS = 20`) menggunakan array statis di memori selama sesi program berjalan, serta tanpa menyertakan berkas biner `.exe` ke dalam repositori.
+- **Batasan:** Kapasitas penyimpanan maksimum 20 entri (`MAX_TUGAS = 20`) menggunakan array statis di memori selama sesi program berjalan.
 
 ## 2. Daftar Fitur dan Pemetaan Konsep
 
@@ -35,22 +36,78 @@
 
 ## 3. Compiler / Lingkungan Pengujian, Kompilasi, Cara Menjalankan, dan Contoh Penggunaan
 
-- **Compiler / Lingkungan Pengujian:** Compiler C (`gcc`) di lingkungan terminal Windows (`src/main.c`).
-- **Perintah Kompilasi:** `gcc src/main.c -o tugas_belajar.exe -Wall -Wextra`
-- **Cara Menjalankan:** `.\tugas_belajar.exe`
-- **Contoh Penggunaan:** Memuat 5 data contoh awal (`AI200`, `AI201`, `AI202`, `AI204`, `KU100`), memilih menu `6` lalu memasukkan ID `101` untuk menampilkan detail tugas berstatus `KRITIS` via *Binary Search*.
+### Compiler / Lingkungan Pengujian
+- **Bahasa Pemrograman:** C
+- **Compiler:** GCC (MinGW / GNU Compiler Collection)
+- **Lingkungan Pengujian:** Terminal Windows (PowerShell) & Visual Studio Code
+- **Berkas Utama:** `src/main.c`
 
-## 4. Tautan Dokumen Repositori & Video Presentasi
+### Perintah Kompilasi
+Buka terminal pada folder utama proyek, lalu jalankan perintah berikut:
 
-- **Usulan Masalah:** https://github.com/Hiro-eng12/tugas-akhir-alprog-c-Syeirhan-Rafsyadha-Ghaizan/blob/6c7d8934daaeda887d88fdb35876c6f4f866fc6d/docs/usulan-masalah.md
-- **Rancangan:** https://github.com/Hiro-eng12/tugas-akhir-alprog-c-Syeirhan-Rafsyadha-Ghaizan/blob/6c7d8934daaeda887d88fdb35876c6f4f866fc6d/docs/rancangan.md
-- **Laporan:** https://github.com/Hiro-eng12/tugas-akhir-alprog-c-Syeirhan-Rafsyadha-Ghaizan/blob/6c7d8934daaeda887d88fdb35876c6f4f866fc6d/docs/laporan.md
-- **Pengujian:** https://github.com/Hiro-eng12/tugas-akhir-alprog-c-Syeirhan-Rafsyadha-Ghaizan/blob/6c7d8934daaeda887d88fdb35876c6f4f866fc6d/docs/pengujian.md
-- **Catatan Proses:** https://github.com/Hiro-eng12/tugas-akhir-alprog-c-Syeirhan-Rafsyadha-Ghaizan/blob/6c7d8934daaeda887d88fdb35876c6f4f866fc6d/docs/catatan-proses.md
-- **Pernyataan Penggunaan AI:** https://github.com/Hiro-eng12/tugas-akhir-alprog-c-Syeirhan-Rafsyadha-Ghaizan/blob/6c7d8934daaeda887d88fdb35876c6f4f866fc6d/docs/penggunaan-ai.md
-- **Link Video Presentasi:** [letakkan link presentasi disini]
+```powershell
+gcc src/main.c -o tugas_belajar.exe -Wall -Wextra
+
+```
+
+### Cara Menjalankan
+
+Setelah proses kompilasi berhasil, jalankan program melalui terminal dengan perintah:
+
+```powershell
+.\tugas_belajar.exe
+
+```
+
+### Contoh Penggunaan
+
+```text
+[Info] 5 data contoh berhasil dimuat (kapasitas: 5/20).
+
+===================================================================
+  MANAJEMEN BEBAN BELAJAR MANDIRI & SKORING PRIORITAS DEADLINE
+===================================================================
+1. Tambah tugas & beban belajar mandiri
+2. Tampilkan daftar beban belajar & skor prioritas
+3. Rekapitulasi kapasitas jam belajar mandiri
+4. Urutkan berdasarkan skor prioritas (Insertion Sort)
+5. Cari tugas berdasarkan Kode MK (Linear Search)
+6. Cari tugas berdasarkan ID (Binary Search)
+7. Reset / muat ulang 5 data contoh
+0. Keluar
+Pilih menu (0-7): 6
+
+Masukkan ID Tugas yang dicari (1 - 9999): 101
+
+--- Hasil Pencarian ID 101 (Binary Search) ---
+ID: 101 | MK: AI200 | Judul: Implementasi Struct, Sorting, dan Searching | SKS: 4 | Sisa Hari: 2 | Sisa Jam: 8/12 | Skor: 106.00 | Status: KRITIS
+
+```
+
+## 4. Dokumen Proyek & Link Video Presentasi
+
+### Dokumen Proyek
+
+* [Usulan Masalah](https://github.com/Hiro-eng12/tugas-akhir-alprog-c-Syeirhan-Rafsyadha-Ghaizan/blob/6c7d8934daaeda887d88fdb35876c6f4f866fc6d/docs/usulan-masalah.md)
+* [Rancangan Program](https://github.com/Hiro-eng12/tugas-akhir-alprog-c-Syeirhan-Rafsyadha-Ghaizan/blob/6c7d8934daaeda887d88fdb35876c6f4f866fc6d/docs/rancangan.md)
+* [Laporan Tugas Akhir](https://github.com/Hiro-eng12/tugas-akhir-alprog-c-Syeirhan-Rafsyadha-Ghaizan/blob/6c7d8934daaeda887d88fdb35876c6f4f866fc6d/docs/laporan.md)
+* [Hasil Pengujian](https://github.com/Hiro-eng12/tugas-akhir-alprog-c-Syeirhan-Rafsyadha-Ghaizan/blob/6c7d8934daaeda887d88fdb35876c6f4f866fc6d/docs/pengujian.md)
+* [Catatan Proses](https://github.com/Hiro-eng12/tugas-akhir-alprog-c-Syeirhan-Rafsyadha-Ghaizan/blob/6c7d8934daaeda887d88fdb35876c6f4f866fc6d/docs/catatan-proses.md)
+* [Pernyataan Penggunaan AI](https://github.com/Hiro-eng12/tugas-akhir-alprog-c-Syeirhan-Rafsyadha-Ghaizan/blob/6c7d8934daaeda887d88fdb35876c6f4f866fc6d/docs/penggunaan-ai.md)
+
+### Link Video Presentasi
+
+* [letakkan link presentasi disini]
 
 ## 5. Keterbatasan Program dan Sumber Pustaka / Kode
 
-- **Keterbatasan Program:** Aplikasi berjalan di terminal berbasis C tanpa GUI, jaringan/internet, basis data eksternal, penyimpanan permanen ke file eksternal, maupun alarm notifikasi otomatis; data disimpan di memori selama sesi berjalan dengan kapasitas maksimal 20 data.
-- **Sumber Pustaka / Kode yang Digunakan:** Pustaka standar C (`stdio.h`, `stdlib.h`, `string.h`, `ctype.h`), compiler GCC MinGW saat pengujian terminal, dan pedoman resmi tugas akhir individu mata kuliah Algoritma dan Pemrograman C.
+### Keterbatasan Program
+
+* Aplikasi berjalan di terminal berbasis C tanpa antarmuka grafis (GUI), jaringan/internet, basis data eksternal, penyimpanan permanen ke file eksternal, maupun alarm notifikasi otomatis.
+* Data disimpan sementara di memori (`array of struct` dengan kapasitas maksimal `20` data / `MAX_TUGAS = 20`) selama sesi program berjalan dan tidak tersimpan permanen setelah program ditutup.
+
+### Sumber Pustaka / Kode yang Digunakan
+
+* `<stdio.h>`, `<stdlib.h>`, `<string.h>`, `<ctype.h>` (Pustaka standar bahasa C untuk input/output, utilitas memori/konversi, manipulasi string, dan pengecekan karakter).
+* *Compiler* GCC (MinGW) yang digunakan saat kompilasi dan pengujian di terminal.
+* Pedoman resmi tugas akhir individu mata kuliah Algoritma dan Pemrograman C.
