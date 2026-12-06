@@ -108,4 +108,4 @@ ID: 101 | MK: AI200 | Judul: Implementasi Struct, Sorting, dan Searching | SKS: 
 ### Sumber Pustaka / Kode yang Digunakan
 
 * `<stdio.h>`, `<stdlib.h>`, `<string.h>`, `<ctype.h>` (Pustaka standar bahasa C untuk input/output, utilitas memori/konversi, manipulasi string, dan pengecekan karakter).
-* *Compiler* GCC (MinGW) yang digunakan saat kompilasi dan pengujian di terminal.
+* *Compiler* GCC (MinGW) yang digunakan saat kompilasi dan pengujian di terminal.   
