@@ -340,9 +340,9 @@ void tampilkan_menu(void) {
     printf("1. Tambah tugas & beban belajar mandiri\n");
     printf("2. Tampilkan daftar beban belajar & skor prioritas\n");
     printf("3. Rekapitulasi kapasitas jam belajar mandiri\n");
-    printf("4. Urutkan berdasarkan skor prioritas (Insertion Sort)\n");
-    printf("5. Cari tugas berdasarkan Kode MK (Linear Search)\n");
-    printf("6. Cari tugas berdasarkan ID (Binary Search)\n");
+    printf("4. Urutkan berdasarkan skor prioritas\n");
+    printf("5. Cari tugas berdasarkan Kode MK\n");
+    printf("6. Cari tugas berdasarkan ID\n");
     printf("7. Reset / muat ulang 5 data contoh\n");
     printf("0. Keluar\n");
 }
