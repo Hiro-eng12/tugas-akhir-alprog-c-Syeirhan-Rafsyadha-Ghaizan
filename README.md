@@ -96,7 +96,7 @@ ID: 101 | MK: AI200 | Judul: Implementasi Struct, Sorting, dan Searching | SKS: 
 
 ### Link Video Presentasi
 
-* [letakkan link presentasi disini]
+* [Manajemen Beban Belajar Mandiri & Skoring Prioritas Deadline](https://youtu.be/95KjKT97Trk)
 
 ## 5. Keterbatasan Program dan Sumber Pustaka / Kode
 
