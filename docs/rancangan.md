@@ -46,4 +46,4 @@ Program dipecah menjadi beberapa fungsi agar mudah dibaca, dipelihara, dan diuji
 
 ## 4. Flowchart Program
 
-Diagram alir perancangan program disimpan pada berkas `docs/flowchart-program.png`:
+Diagram alir perancangan program disimpan pada berkas `docs/flowchart-program.png`: https://github.com/Hiro-eng12/tugas-akhir-alprog-c-Syeirhan-Rafsyadha-Ghaizan/blob/c27d4bb9d02d80fada1a8e959e0a6c5672a4e386/docs/flowchart-program.png
