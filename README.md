@@ -109,4 +109,3 @@ ID: 101 | MK: AI200 | Judul: Implementasi Struct, Sorting, dan Searching | SKS: 
 
 * `<stdio.h>`, `<stdlib.h>`, `<string.h>`, `<ctype.h>` (Pustaka standar bahasa C untuk input/output, utilitas memori/konversi, manipulasi string, dan pengecekan karakter).
 * *Compiler* GCC (MinGW) yang digunakan saat kompilasi dan pengujian di terminal.
-* Pedoman resmi tugas akhir individu mata kuliah Algoritma dan Pemrograman C.
