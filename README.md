@@ -1,4 +1,3 @@
-```markdown
 # Manajemen Beban Belajar Mandiri & Skoring Prioritas Deadline
 
 **Nama:** Syeirhan Rafsyadha Ghaizan  
