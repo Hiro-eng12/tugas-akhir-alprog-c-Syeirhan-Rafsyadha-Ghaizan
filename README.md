@@ -69,9 +69,9 @@ Setelah proses kompilasi berhasil, jalankan program melalui terminal dengan peri
 1. Tambah tugas & beban belajar mandiri
 2. Tampilkan daftar beban belajar & skor prioritas
 3. Rekapitulasi kapasitas jam belajar mandiri
-4. Urutkan berdasarkan skor prioritas (Insertion Sort)
-5. Cari tugas berdasarkan Kode MK (Linear Search)
-6. Cari tugas berdasarkan ID (Binary Search)
+4. Urutkan berdasarkan skor prioritas
+5. Cari tugas berdasarkan Kode MK
+6. Cari tugas berdasarkan ID
 7. Reset / muat ulang 5 data contoh
 0. Keluar
 Pilih menu (0-7): 6
