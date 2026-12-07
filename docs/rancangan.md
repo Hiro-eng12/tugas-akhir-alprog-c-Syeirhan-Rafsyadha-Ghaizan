@@ -1,4 +1,3 @@
-```markdown
 # Rancangan Program
 
 ## 1. Alur Program (Flowchart)
