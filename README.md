@@ -88,7 +88,7 @@ ID: 101 | MK: AI200 | Judul: Implementasi Struct, Sorting, dan Searching | SKS: 
 ### Dokumen Proyek
 
 * [Usulan Masalah](https://github.com/Hiro-eng12/tugas-akhir-alprog-c-Syeirhan-Rafsyadha-Ghaizan/blob/9b4a06fdf744e4fff369de957cf9df6e40abef3a/docs/usulan-masalah.md)
-* [Rancangan Program](https://github.com/Hiro-eng12/tugas-akhir-alprog-c-Syeirhan-Rafsyadha-Ghaizan/blob/9b4a06fdf744e4fff369de957cf9df6e40abef3a/docs/rancangan.md)
+* [Rancangan Program](https://github.com/Hiro-eng12/tugas-akhir-alprog-c-Syeirhan-Rafsyadha-Ghaizan/blob/945bd9fd84c2109b185e96f825750d6c3fa4bc96/docs/rancangan.md)
 * [Laporan Tugas Akhir](https://github.com/Hiro-eng12/tugas-akhir-alprog-c-Syeirhan-Rafsyadha-Ghaizan/blob/9b4a06fdf744e4fff369de957cf9df6e40abef3a/docs/laporan.md)
 * [Hasil Pengujian](https://github.com/Hiro-eng12/tugas-akhir-alprog-c-Syeirhan-Rafsyadha-Ghaizan/blob/9b4a06fdf744e4fff369de957cf9df6e40abef3a/docs/pengujian.md)
 * [Catatan Proses](https://github.com/Hiro-eng12/tugas-akhir-alprog-c-Syeirhan-Rafsyadha-Ghaizan/blob/9b4a06fdf744e4fff369de957cf9df6e40abef3a/docs/catatan-proses.md)
