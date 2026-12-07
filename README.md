@@ -87,12 +87,12 @@ ID: 101 | MK: AI200 | Judul: Implementasi Struct, Sorting, dan Searching | SKS: 
 
 ### Dokumen Proyek
 
-* [Usulan Masalah](https://github.com/Hiro-eng12/tugas-akhir-alprog-c-Syeirhan-Rafsyadha-Ghaizan/blob/6c7d8934daaeda887d88fdb35876c6f4f866fc6d/docs/usulan-masalah.md)
-* [Rancangan Program](https://github.com/Hiro-eng12/tugas-akhir-alprog-c-Syeirhan-Rafsyadha-Ghaizan/blob/6c7d8934daaeda887d88fdb35876c6f4f866fc6d/docs/rancangan.md)
-* [Laporan Tugas Akhir](https://github.com/Hiro-eng12/tugas-akhir-alprog-c-Syeirhan-Rafsyadha-Ghaizan/blob/6c7d8934daaeda887d88fdb35876c6f4f866fc6d/docs/laporan.md)
-* [Hasil Pengujian](https://github.com/Hiro-eng12/tugas-akhir-alprog-c-Syeirhan-Rafsyadha-Ghaizan/blob/6c7d8934daaeda887d88fdb35876c6f4f866fc6d/docs/pengujian.md)
-* [Catatan Proses](https://github.com/Hiro-eng12/tugas-akhir-alprog-c-Syeirhan-Rafsyadha-Ghaizan/blob/6c7d8934daaeda887d88fdb35876c6f4f866fc6d/docs/catatan-proses.md)
-* [Pernyataan Penggunaan AI](https://github.com/Hiro-eng12/tugas-akhir-alprog-c-Syeirhan-Rafsyadha-Ghaizan/blob/6c7d8934daaeda887d88fdb35876c6f4f866fc6d/docs/penggunaan-ai.md)
+* [Usulan Masalah](https://github.com/Hiro-eng12/tugas-akhir-alprog-c-Syeirhan-Rafsyadha-Ghaizan/blob/9b4a06fdf744e4fff369de957cf9df6e40abef3a/docs/usulan-masalah.md)
+* [Rancangan Program](https://github.com/Hiro-eng12/tugas-akhir-alprog-c-Syeirhan-Rafsyadha-Ghaizan/blob/9b4a06fdf744e4fff369de957cf9df6e40abef3a/docs/rancangan.md)
+* [Laporan Tugas Akhir](https://github.com/Hiro-eng12/tugas-akhir-alprog-c-Syeirhan-Rafsyadha-Ghaizan/blob/9b4a06fdf744e4fff369de957cf9df6e40abef3a/docs/laporan.md)
+* [Hasil Pengujian](https://github.com/Hiro-eng12/tugas-akhir-alprog-c-Syeirhan-Rafsyadha-Ghaizan/blob/9b4a06fdf744e4fff369de957cf9df6e40abef3a/docs/pengujian.md)
+* [Catatan Proses](https://github.com/Hiro-eng12/tugas-akhir-alprog-c-Syeirhan-Rafsyadha-Ghaizan/blob/9b4a06fdf744e4fff369de957cf9df6e40abef3a/docs/catatan-proses.md)
+* [Pernyataan Penggunaan AI](https://github.com/Hiro-eng12/tugas-akhir-alprog-c-Syeirhan-Rafsyadha-Ghaizan/blob/9b4a06fdf744e4fff369de957cf9df6e40abef3a/docs/penggunaan-ai.md)
 
 ### Link Video Presentasi
 
